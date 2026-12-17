@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reyhan Mikola Ansori | Computer Science Student</title>
+  <meta name="description" content="Portfolio of Reyhan Mikola Ansori, a Computer Science student at BINUS University looking for an internship in tech.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <canvas class="code-rain" id="codeRain" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="nav-name" href="#top">Reyhan Mikola Ansori</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <section class="welcome" id="welcome" aria-labelledby="name">
+      <div class="w-grid" aria-hidden="true"></div>
+      <div class="w-glow" aria-hidden="true"></div>
+
+      <h1 class="name" id="name">
+        <span class="name-line w-first" data-line="Reyhan">Reyhan</span>
+        <span class="name-line w-rest" data-line="Mikola Ansori">Mikola Ansori</span>
+      </h1>
+
+      <div class="w-photo">
+        <img src="assets/images/hero.webp" alt="Reyhan Mikola Ansori" width="1170" height="1228">
+        <span class="photo-scan" aria-hidden="true"></span>
+      </div>
+
+      <div class="w-text">
+        <p class="status-line"><span class="prompt" aria-hidden="true">&gt;</span> <span class="glitch" data-text="open to internships in tech">open to internships in tech</span><span class="cursor" aria-hidden="true"></span></p>
+        <p class="lede">Computer Science student at BINUS University, building web apps and blockchain integrations. Looking for an internship in tech where I can work on real projects, in software, data or IT infrastructure.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="Reyhan-Mikola-Ansori-CV.pdf" download>Download CV</a>
+          <a class="btn" href="#contact">Contact me</a>
+        </div>
+      </div>
+
+      <div class="w-hud" aria-hidden="true">
+        <span class="hud-tl">RMA // PORTFOLIO 2026</span>
+        <span class="hud-tr">JAKARTA <span id="hudClock">--:--:--</span> WIB</span>
+      </div>
+    </section>
+
+    <div class="boot" id="boot" aria-hidden="true"><pre id="bootText"></pre></div>
+
+    <section class="hero" aria-labelledby="explore-title">
+      <div class="explore-text">
+        <h2 id="explore-title">Or play it instead</h2>
+        <p>I also built this portfolio as a small RPG, styled after Dark Souls. You stand on the BINUS balcony while people walk past, open a compass menu, and find my projects in a quest log.</p>
+        <a class="btn" href="https://reyhan-mikola-ansori-portofolio-jou.vercel.app" target="_blank" rel="noopener">Play the quest version &#8599;</a>
+      </div>
+      <figure class="portal">
+        <a class="crt" href="https://reyhan-mikola-ansori-portofolio-jou.vercel.app" target="_blank" rel="noopener" aria-label="Open the quest version of this portfolio">
+          <span class="crt-screen">
+            <img src="assets/images/quest-card.webp" alt="" width="800" height="500">
+            <span class="crt-static" aria-hidden="true"></span>
+            <span class="crt-osd" aria-hidden="true">CH 02 &middot; QUEST</span>
+            <span class="crt-start" aria-hidden="true">PRESS START</span>
+          </span>
+          <span class="crt-panel" aria-hidden="true">
+            <span class="crt-label">RMA-2026</span>
+            <span class="crt-knobs"><i></i><i></i><b></b></span>
+          </span>
+        </a>
+      </figure>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <div class="section-body about">
+        <p class="about-lead">I like building useful things with code, from websites and web apps to blockchain projects.</p>
+        <div class="about-text">
+          <p>I&rsquo;m a Computer Science student at BINUS University with a solid base in programming, data structures, databases and web development. Through coursework I&rsquo;ve worked with C++, Java, Python, SQL, HTML/CSS and Git, and I keep building on that through my own projects.</p>
+          <p>I&rsquo;m open to different areas of tech, whether that&rsquo;s developing applications, working with data, or supporting systems and infrastructure.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Studying</dt><dd>Computer Science, BINUS University</dd></div>
+          <div><dt>Looking for</dt><dd>Internship in tech</dd></div>
+          <div><dt>Based in</dt><dd>West Jakarta, Indonesia</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <div class="section-body">
+        <dl class="skill-groups" id="skillGroups"></dl>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <div class="section-body projects">
+
+        <article class="project featured">
+          <a class="project-preview" href="https://fundchain-web.vercel.app" target="_blank" rel="noopener" aria-label="Open the FundChain live demo">
+            <img src="assets/images/fundchain-preview.webp" alt="FundChain home page" width="1200" height="535" loading="lazy">
+          </a>
+          <div class="project-info">
+            <h3>FundChain</h3>
+            <p class="project-type">Blockchain fundraising platform, team project</p>
+            <p>A fundraising platform for BINUS students that uses blockchain as a tamper-proof record. Every paid donation is hashed with Keccak-256 and stored in a smart contract on the Sepolia testnet. An integrity check compares the database with the on-chain hashes; if anything was altered, the campaign is frozen and withdrawals are locked.</p>
+            <div class="project-side">
+            <p class="role"><strong>My role:</strong> Blockchain Integration Developer (relayer). I work on the service that signs and submits donation hashes to the smart contract, so every verified donation gets a permanent on-chain record.</p>
+            <p class="tech">React, Vite, Tailwind, NestJS, Prisma, PostgreSQL (Supabase), Solidity (Hardhat), Sepolia</p>
+            <p class="project-links">
+              <a href="https://fundchain-web.vercel.app" target="_blank" rel="noopener">Live demo</a>
+              <a href="https://github.com/Fundchainbinus/fundchain" target="_blank" rel="noopener">Source code</a>
+            </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="project featured">
+          <a class="project-preview" href="https://cert-chain-two.vercel.app/" target="_blank" rel="noopener" aria-label="Open the CertChain live demo">
+            <img src="assets/images/certchain-preview.webp" alt="CertChain home page" width="1200" height="534" loading="lazy">
+          </a>
+          <div class="project-info">
+            <h3>CertChain</h3>
+            <p class="project-type">Blockchain certificate verification web app, team project</p>
+            <p>A web app for issuing and verifying diplomas and transcripts. The SHA-256 hash of each PDF is recorded in a smart contract on the Sepolia testnet, so an employer can check a certificate by scanning its QR code, entering its ID or uploading the PDF, without contacting the campus. Campus staff issue and revoke certificates through MetaMask, graduates share theirs with a QR code and link, and an admin approves institutions. The layout switches between a tab bar on phones and a dashboard with a sidebar on laptops.</p>
+            <div class="project-side">
+            <p class="role"><strong>My role:</strong> I built most of the app: the Solidity smart contract, the Next.js frontend with MetaMask sign-in, and the backend API and database.</p>
+            <p class="tech">Next.js, React, TypeScript, Solidity, MetaMask, Sepolia, Neon Postgres, Vercel</p>
+            <p class="project-links">
+              <a href="https://cert-chain-two.vercel.app/" target="_blank" rel="noopener">Live demo</a>
+              <a href="https://github.com/Certchainbinus/CertChain" target="_blank" rel="noopener">Source code</a>
+              <a href="https://sepolia.etherscan.io/address/0xe3307b8d36a3ac7c3dc9e918f1e2889f6124f7f7#code" target="_blank" rel="noopener">Smart contract</a>
+            </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <a class="project-preview" href="https://reyhan-mikola-ansori-portofolio-jou.vercel.app" target="_blank" rel="noopener" aria-label="Open Portfolio Quest Journey">
+            <img src="assets/images/quest-card.webp" alt="" width="800" height="500" loading="lazy">
+          </a>
+          <div class="project-info">
+            <h3>Portfolio Quest Journey</h3>
+            <p class="project-type">Interactive portfolio website</p>
+            <p>An RPG-style version of this portfolio with a game HUD, a compass navigation menu and a quest log for projects. The skill tree is drawn with SVG as a scrollable constellation, and the background loops a photo sequence where only the people in the scene move.</p>
+            <p class="tech">HTML, CSS, JavaScript (Canvas, SVG), Vercel</p>
+            <p class="project-links">
+              <a href="https://reyhan-mikola-ansori-portofolio-jou.vercel.app" target="_blank" rel="noopener">Live site</a>
+              <a href="https://github.com/reyhanmikolaansori/Portofolio-Quest-Journey-interactive" target="_blank" rel="noopener">Source code</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="project">
+          <a class="project-preview" href="https://v-phone-reyhamikolaansori.netlify.app/" target="_blank" rel="noopener" aria-label="Open the V-Phone website">
+            <img src="assets/images/vphone-preview.webp" alt="V-Phone home page" width="1200" height="478" loading="lazy">
+          </a>
+          <div class="project-info">
+            <h3>V-Phone</h3>
+            <p class="project-type">Smartphone e-commerce website</p>
+            <p>A five-page storefront for a fictional phone retailer, built in my first year. It includes an image slider, a catalogue of 27 phones with category filters, a promotions page and a registration form with client-side validation.</p>
+            <p class="tech">HTML, CSS, JavaScript, Netlify</p>
+            <p class="project-links">
+              <a href="https://v-phone-reyhamikolaansori.netlify.app/" target="_blank" rel="noopener">Live site</a>
+              <a href="https://github.com/reyhanmikolaansori/V-Phone" target="_blank" rel="noopener">Source code</a>
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <div class="section-body contact">
+        <p class="contact-lead">Have an internship opening? I&rsquo;d like to hear about it.</p>
+        <div class="email-row">
+          <a class="contact-email" href="mailto:reyhan.ansori@binus.ac.id">reyhan.ansori@binus.ac.id</a>
+          <button type="button" class="copy-btn" id="copyEmail" data-email="reyhan.ansori@binus.ac.id">Copy email</button>
+        </div>
+        <ul class="contact-links">
+          <li><a href="https://www.linkedin.com/in/reyhan-mikola-ansori" target="_blank" rel="noopener"><img src="assets/logos/linkedin.webp" alt="" width="22" height="22">LinkedIn</a></li>
+          <li><a href="https://github.com/reyhanmikolaansori" target="_blank" rel="noopener"><img src="assets/logos/git.webp" alt="" width="22" height="22">GitHub</a></li>
+          <li><a href="https://wa.me/6282173494880" target="_blank" rel="noopener"><img src="assets/logos/whatsapp.webp" alt="" width="22" height="22">WhatsApp</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="quickbar" aria-label="Jump to section">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <footer class="site-footer">
+    <p>© <span id="year">2026</span> Reyhan Mikola Ansori. Built with HTML, CSS and JavaScript.</p>
+  </footer>
+
+  <div class="skill-tip" id="skillTip" role="tooltip" hidden></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
