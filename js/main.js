@@ -5,13 +5,14 @@ const SKILLS = [
     ["Python", "python.webp", "Quick scripts and small programs, such as processing data and automating repetitive tasks."],
     ["JavaScript", "javascript.webp", "Making web pages interactive: responding to clicks and input, updating content and adding animations, including on this site."],
     ["PHP", "php.webp", "Server-side scripting for web apps on Apache, such as handling form submissions and reading or writing MySQL data."],
-    ["TypeScript", null, "Typed JavaScript for larger web apps; CertChain is written in TypeScript end to end, from the pages to the API routes."],
-    ["Solidity", null, "Writing and deploying smart contracts on Ethereum; I wrote CertChain's contract for issuing, revoking and verifying certificates on Sepolia."],
+    ["TypeScript", "typescript.webp", "Typed JavaScript for larger web apps; CertChain is written in TypeScript end to end, from the pages to the API routes."],
+    ["Solidity", "solidity.webp", "Writing and deploying smart contracts on Ethereum; I wrote CertChain's contract for issuing, revoking and verifying certificates on Sepolia."],
     ["SQL", "sql.webp", "Writing queries to create tables and to insert, select, update and delete data, including filtering, sorting and joins."],
   ]},
   { group: "Web development", items: [
     ["HTML5 & CSS3", "htmlcss.webp", "Structuring pages with semantic HTML and styling them with CSS, including Flexbox and Grid layouts."],
-    ["Next.js", null, "Building full web apps with pages, routing and API routes in one project, as in CertChain, deployed on Vercel."],
+    ["Next.js", "nextjs.webp", "Building full web apps with pages, routing and API routes in one project, as in CertChain, deployed on Vercel."],
+    ["Laravel", "laravel.webp", "Building server-rendered PHP web apps with routing, Blade views, Eloquent models and login, as in the SuaraKampus complaint website."],
     ["DOM manipulation", null, "Using JavaScript to find and change elements on a page while it's open, such as showing, hiding or updating content."],
     ["Form validation", null, "Checking what users type before a form is submitted, like required fields, email format and matching passwords, with clear error messages."],
     ["Responsive layouts", null, "Pages that adapt to different screen sizes, so they work well on phones, tablets and desktops."],
@@ -23,7 +24,7 @@ const SKILLS = [
   ]},
   { group: "Blockchain", items: [
     ["Smart contract integration", null, "Connecting web apps to smart contracts on the Sepolia testnet: FundChain's backend records donation hashes, and CertChain issues, revokes and verifies certificates on-chain."],
-    ["Transaction relaying", null, "As FundChain's relayer, signing and submitting transactions on behalf of the app, so users don't need their own crypto wallet."],
+    ["Transaction relaying", null, "As FundChain's relayer, I signed and submitted transactions on behalf of the app, so users didn't need their own crypto wallet."],
     ["MetaMask wallet integration", null, "Letting users sign in and send transactions with their own wallet; in CertChain, campus staff issue and revoke certificates through MetaMask."],
     ["SHA-256 & Keccak-256 hashing", null, "Turning data into a fixed fingerprint so any later change can be detected: Keccak-256 for FundChain donations and SHA-256 for CertChain's certificate PDFs."],
   ]},
@@ -37,7 +38,7 @@ const SKILLS = [
     ["Git & GitHub", "git.webp", "Tracking changes with Git and using GitHub to store, share and collaborate on code."],
     ["VS Code", "vscode.webp", "My main code editor, with extensions for formatting, live previews and Git."],
     ["Figma", "figma.webp", "Sketching wireframes and UI mock-ups to plan a page before coding it."],
-    ["Trello", "trello.webp", "Planning and tracking sprint tasks with my team on FundChain."],
+    ["Trello", "trello.webp", "Planned and tracked sprint tasks with my team on FundChain."],
   ]},
 ];
 
@@ -309,7 +310,7 @@ window.addEventListener("resize", () => { sizeRain(); spawnTypers(); });
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", sizeRain);
 
 
-// Welcome screen: live Jakarta clock, cursor parallax and a short boot sequence on first visit.
+// Welcome screen: live Jakarta clock and cursor parallax.
 const hudClock = document.getElementById("hudClock");
 if (hudClock) {
   const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
@@ -335,40 +336,6 @@ if (welcome && !reduceMotion && window.matchMedia("(pointer: fine)").matches) {
   });
 }
 
-const boot = document.getElementById("boot");
-const bootText = document.getElementById("bootText");
-let seenBoot = false;
-try { seenBoot = sessionStorage.getItem("rma-boot") === "1"; sessionStorage.setItem("rma-boot", "1"); } catch (e) {}
-if (boot && !reduceMotion && !seenBoot) {
-  const lines = [
-    "> booting portfolio.sys",
-    "> loading profile: reyhan_mikola_ansori",
-    "> mounting projects: fundchain, certchain, quest, v-phone",
-    "> status: open_to_internships  [ok]",
-    "> access granted",
-  ];
-  boot.classList.add("on");
-  let li = 0, ci = 0, done = false;
-  const finish = () => {
-    if (done) return;
-    done = true;
-    boot.classList.add("off");
-    setTimeout(() => boot.remove(), 460);
-  };
-  boot.addEventListener("click", finish);
-  const type = () => {
-    if (done) return;
-    if (li >= lines.length) { setTimeout(finish, 280); return; }
-    ci += 3;
-    const shown = lines.slice(0, li).join("\n") + (li ? "\n" : "") + lines[li].slice(0, ci);
-    bootText.textContent = shown + "_";
-    if (ci >= lines[li].length) { li++; ci = 0; setTimeout(type, 110); }
-    else setTimeout(type, 16);
-  };
-  type();
-} else if (boot) {
-  boot.remove();
-}
 
 
 // Copy the email address with one tap.

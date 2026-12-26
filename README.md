@@ -2,7 +2,7 @@
 
 My professional portfolio website. It covers who I am, my skills, the projects I've built and how to contact me, plus a link to the RPG version of my portfolio.
 
-- **Live site:** _add link after deploying_
+- **Live site:** https://reyhan-mikola-ansori.vercel.app
 - **Quest version:** https://reyhan-mikola-ansori-portofolio-jou.vercel.app
 
 ## Projects shown

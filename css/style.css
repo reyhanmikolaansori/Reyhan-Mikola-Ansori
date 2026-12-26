@@ -97,7 +97,7 @@ p { margin: 0 0 1em; }
 .code-rain {
   position: fixed;
   inset: 0;
-  z-index: 5;
+  z-index: 0;
   mix-blend-mode: difference;
   width: 100%;
   height: 100%;
@@ -344,21 +344,6 @@ a[href="#contact"] { --c: #e8195a; --ct: #fff; }
 .hud-tr { top: 18px; right: clamp(16px, 3vw, 48px); }
 
 
-/* short boot sequence on first visit */
-.boot {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: none;
-  place-items: center;
-  background: #0a0a0a;
-  color: #f2f2f0;
-  cursor: pointer;
-}
-.boot.on { display: grid; }
-.boot.off { animation: boot-out .45s steps(4) forwards; }
-@keyframes boot-out { 50% { clip-path: inset(0 0 50% 0); } to { clip-path: inset(50% 0 50% 0); opacity: 0; } }
-.boot pre { width: min(560px, 88vw); margin: 0; font-family: var(--mono); font-size: .9rem; line-height: 1.7; white-space: pre-wrap; }
 
 /* portal band under the welcome screen */
 .explore-text h2 {
@@ -632,7 +617,7 @@ a[href="#contact"] { --c: #e8195a; --ct: #fff; }
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .015) 60%);
+  background: linear-gradient(160deg, #1a2550, #131c40 60%);
   transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 .skill-group::before {
@@ -888,3 +873,13 @@ a[href="#contact"] { --c: #e8195a; --ct: #fff; }
   .w-photo img, .photo-scan::after, .w-glow { animation: none !important; }
   .crt-screen img, .crt-static, .crt-start { animation: none !important; }
 }
+
+
+/* background code sits behind every section's content, so it never covers pictures, cards or text */
+.section > *, .site-footer > * { position: relative; z-index: 1; }
+.welcome, .hero { z-index: 1; }
+
+/* soft fade-in when the page opens */
+body { animation: page-in .8s ease-out both; }
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { body { animation: none; } }
